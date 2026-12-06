@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Launch Index | Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="../data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#board" aria-label="Launch Index home"><span class="brand-mark" aria-hidden="true">◎</span> LAUNCH<span class="muted"> / </span>INDEX</a>
+      <div class="snapshot"><span class="status-dot"></span> SEALED SNAPSHOT <span id="snapshot-date"></span></div>
+    </header>
+    <main>
+      <section id="board-view">
+        <div class="hero">
+          <div><p class="eyebrow">TOKEN LAUNCH RADAR / RESEARCH TERMINAL</p><h1>Price the possibility.</h1><p class="intro">Protocols with no token recorded, ranked by a transparent<br class="desktop-break"> snapshot-based implied value. Find a protocol. Read the thesis. Make a plan.</p></div>
+          <aside class="hero-note"><span class="orbit" aria-hidden="true">◎</span><span class="eyebrow">THE SIGNAL</span><p>One sealed universe.<br>One comparable model.<br>Every assumption visible.</p></aside>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <section class="board-panel" aria-label="Protocol ranking">
+          <div class="panel-title"><div><span class="eyebrow">01 / THE OPPORTUNITY SET</span><h2>Launch candidates <span id="result-count" class="count"></span></h2></div><span class="subtle">Click a protocol to inspect its value &amp; farm plan ↗</span></div>
+          <form class="filters" id="filters" role="search">
+            <label class="search-field"><span>Search protocols</span><input id="search" type="search" placeholder="Search by protocol name…" autocomplete="off"></label>
+            <label><span>Category</span><select id="category"><option value="">All categories</option></select></label>
+            <label><span>Chain</span><select id="chain"><option value="">All chains</option></select></label>
+            <label class="watch-toggle"><input type="checkbox" id="watchlist"><span>Watchlist only <b id="watchlist-total"></b></span></label>
+            <button type="button" id="reset" class="quiet">Reset</button>
+          </form>
+          <div class="filter-summary" id="filter-summary" aria-live="polite"></div>
+          <div class="table-wrap"><table>
+            <thead><tr>
+              <th data-key="rank" aria-sort="ascending"><button type="button">Rank <span class="sort-icon">↑</span></button></th>
+              <th data-key="name"><button type="button">Protocol <span class="sort-icon">↕</span></button></th>
+              <th data-key="category"><button type="button">Category <span class="sort-icon">↕</span></button></th>
+              <th data-key="chains"><button type="button">Chain <span class="sort-icon">↕</span></button></th>
+              <th data-key="tvl_usd" class="numeric"><button type="button">TVL <span class="sort-icon">↕</span></button></th>
+              <th data-key="change_7d" class="numeric"><button type="button">7d change <span class="sort-icon">↕</span></button></th>
+              <th data-key="implied_value_usd" class="numeric"><button type="button">Implied value <span class="sort-icon">↕</span></button></th>
+              <th data-key="multiple" class="numeric"><button type="button">Multiple <span class="sort-icon">↕</span></button></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <p class="empty" id="empty" hidden>No protocols match these filters. Reset to explore the full board.</p>
+          <div class="table-footer"><span><i class="watch-dot"></i> Watchlist protocol · USD</span><span id="page-status" role="status"></span><nav class="pagination" aria-label="Ranking pages"><button type="button" id="prev-page" class="quiet" aria-label="Previous page">←</button><span id="page-number"></span><button type="button" id="next-page" class="quiet" aria-label="Next page">→</button></nav></div>
+        </section>
+      </section>
+      <section id="detail-view" hidden aria-label="Protocol details"></section>
+      <section class="method" id="method">
+        <div><p class="eyebrow">02 / THE VALUATION THESIS</p><h2>A market mirror,<br>not a forecast.</h2></div>
+        <div class="method-copy"><p>For each category, we calculate the median market-cap-to-TVL ratio of protocols with recorded token market caps in the sealed snapshot. A category with fewer than three samples uses the median across all such protocols instead; protocol details show the sample count, observed ratio range and the peers nearest that median.</p><p>Implied value is protocol TVL multiplied by that median, rounded to whole US dollars; seven-day growth and listing dates are context, not valuation multipliers. We include protocols with no token recorded and TVL of at least $5M (lowering the floor to $1M only if needed to reach 100), excluding Bridge, Canonical Bridge, Liquid Staking, Liquid Restaking, Restaked BTC and CEX categories, whole-word wrapped/staked/staking names, version suffixes and names beginning Binance, Coinbase, Bybit, Kraken, Bitget, OKX, Bitfinex or Gemini.</p><p>Watchlist membership never boosts rank, and “no token recorded” describes this snapshot rather than proof of token status. Implied values are this project's claims, not predictions of a launch, market price or reward.</p></div>
+      </section>
+    </main>
+    <footer class="footer"><span>LAUNCH / INDEX</span><span>DefiLlama sealed snapshot · Offline by design</span><a href="#method">Read the method ↑</a></footer>
+  </div>
+</body>
+</html>
