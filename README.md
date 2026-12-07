@@ -31,7 +31,7 @@ The ranking uses 25-row pages and reports the active filters. Details preserve t
 
 Entry exclusions are the categories Bridge, Canonical Bridge, Liquid Staking, Liquid Restaking, Restaked BTC and CEX; whole-word wrapped/staked/staking names; version suffixes; and names beginning Binance, Coinbase, Bybit, Kraken, Bitget, OKX, Bitfinex or Gemini. The $5M TVL floor falls to $1M only when fewer than 100 candidates qualify. Category medians use full precision with no clipping or growth adjustment.
 
-`screenshots/` is deliberately empty during this build. The publication parent supplies real board, detail and filtered-view screenshots. Until then, `buildDossier` reports the empty screenshot directory after the board and dashboard have been written.
+`screenshots/` includes real 1440×900 Chrome renders of the board, rank 1 protocol detail and watchlist-filtered view.
 
 MIT licensed. Implied values are this project's comparative claims, not forecasts or promises of a launch or reward.
 

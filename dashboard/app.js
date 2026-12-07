@@ -12,6 +12,8 @@
   let direction = 1;
   let page = 1;
   const pageSize = 25;
+  const rankedCategories = new Set(data.rows.map(r => r.category));
+  const categoryModels = data.category_models.filter(m => rankedCategories.has(m.category));
 
   $('snapshot-date').textContent = data.as_of;
   $('watchlist-total').textContent = data.watchlist_count;
@@ -20,7 +22,17 @@
     ['Implied value universe', money(data.rows.reduce((sum, r) => sum + r.implied_value_usd, 0)), 'A comparative estimate across all candidates'],
     ['Watchlist covered', data.rows.filter(r => r.in_watchlist).length + ' / ' + data.watchlist_count, 'Ranked on the same terms as every candidate'],
     ['Global median multiple', multiple(data.global_multiple), data.global_comparable_count + ' recorded-token comparables'],
+    ['Snapshot protocols', data.universe_count.toLocaleString('en-US'), 'The complete sealed universe'],
+    ['Categories covered', rankedCategories.size, 'Across all ranked candidates'],
+    ['Comparable samples', data.global_comparable_count, 'Recorded market caps / TVL'],
+    ['Ranked TVL', money(data.rows.reduce((sum, r) => sum + r.tvl_usd, 0)), 'Total locked across candidates'],
   ].map(([label, value, note]) => `<div class="metric"><div class="metric-label">${label}</div><div class="metric-value">${value}</div><small>${note}</small></div>`).join('');
+
+  const ratio = n => n !== 0 && Math.abs(n) < 0.01 ? n.toExponential(0) : n.toFixed(2);
+  $('model-count').textContent = categoryModels.length + ' categories';
+  $('category-models').innerHTML = categoryModels.map(m => `<div class="model-item${m.multiple_source === 'Global median' ? ' fallback' : ''}" title="${escape(m.category)}: ${m.comparable_count} category peers; ${m.valuation_sample_count} valuation samples">
+    <span class="model-name">${escape(m.category)}</span><span class="model-count">${m.comparable_count}</span><b class="model-median">${multiple(m.multiple)}${m.multiple_source === 'Global median' ? '*' : ''}</b><span class="model-range">${ratio(m.peer_ratio_min)}–${ratio(m.peer_ratio_max)}</span>
+  </div>`).join('');
 
   function fillOptions(id, values) {
     $(id).insertAdjacentHTML('beforeend', values.map(v => `<option value="${escape(v)}">${escape(v)}</option>`).join(''));
@@ -54,11 +66,12 @@
     $('next-page').disabled = page === pages;
     $('rows').innerHTML = rows.slice(start, start + pageSize).map(r => `<tr data-slug="${escape(r.slug)}">
       <td class="rank">${String(r.rank).padStart(2, '0')}</td>
-      <td><button class="protocol-button" data-slug="${escape(r.slug)}">${escape(r.name)}${r.in_watchlist ? '<i class="watch-dot" title="Watchlist"></i>' : ''}</button><span class="protocol-sub">No token recorded</span></td>
+      <td><button class="protocol-button" data-slug="${escape(r.slug)}" title="No token recorded · Open protocol details">${escape(r.name)}${r.in_watchlist ? '<i class="watch-dot" title="Watchlist"></i>' : ''}</button></td>
       <td><span class="category-chip">${escape(r.category)}</span></td>
       <td class="chain-cell" title="${escape(r.chains.join(', '))}">${r.chains.length > 1 ? `<span class="chain-count">${r.chains.length} chains</span> · ` : ''}${escape(r.chains[0] ?? 'Not reported')}</td>
       <td class="numeric">${money(r.tvl_usd)}</td><td class="numeric">${change(r.change_7d)}</td>
       <td class="numeric value-cell">${money(r.implied_value_usd)}</td><td class="numeric" title="${escape(r.multiple_source)} · ${r.valuation_sample_count} samples">${multiple(r.multiple)}</td>
+      <td class="numeric peer-count" title="${r.comparable_count} category peers; ${r.valuation_sample_count} samples used">${r.comparable_count}${r.multiple_source === 'Global median' ? '<span class="fallback-marker">*</span>' : ''}</td>
     </tr>`).join('');
     document.querySelectorAll('th[data-key]').forEach(th => {
       th.removeAttribute('aria-sort');

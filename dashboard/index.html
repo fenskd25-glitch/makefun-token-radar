@@ -18,12 +18,15 @@
     <main>
       <section id="board-view">
         <div class="hero">
-          <div><p class="eyebrow">TOKEN LAUNCH RADAR / RESEARCH TERMINAL</p><h1>Price the possibility.</h1><p class="intro">Protocols with no token recorded, ranked by a transparent<br class="desktop-break"> snapshot-based implied value. Find a protocol. Read the thesis. Make a plan.</p></div>
-          <aside class="hero-note"><span class="orbit" aria-hidden="true">◎</span><span class="eyebrow">THE SIGNAL</span><p>One sealed universe.<br>One comparable model.<br>Every assumption visible.</p></aside>
+          <div><p class="eyebrow">TOKEN LAUNCH RADAR / RESEARCH TERMINAL</p><h1>Protocols with no token recorded, priced by the category median multiple.</h1><p class="intro">TVL × median mcap/TVL. Categories with fewer than 3 peers use the global median. Open any protocol for its farm plan.</p></div>
         </div>
-        <div class="metrics" id="metrics"></div>
+        <div class="metrics" id="metrics" aria-label="Sealed snapshot statistics"></div>
+        <section class="method-strip" aria-labelledby="multiples-title">
+          <div class="method-strip-heading"><h2 id="multiples-title">The multiples behind the ranking <span id="model-count"></span></h2><p>Category · n · median mcap/TVL · min–max <span class="fallback-key">* n &lt; 3: global median &amp; range, 144 peers</span></p></div>
+          <div class="model-grid" id="category-models"></div>
+        </section>
         <section class="board-panel" aria-label="Protocol ranking">
-          <div class="panel-title"><div><span class="eyebrow">01 / THE OPPORTUNITY SET</span><h2>Launch candidates <span id="result-count" class="count"></span></h2></div><span class="subtle">Click a protocol to inspect its value &amp; farm plan ↗</span></div>
+          <div class="panel-title"><div><span class="eyebrow">01 / THE OPPORTUNITY SET</span><h2>Launch candidates <span id="result-count" class="count"></span></h2></div><span class="subtle">No token recorded · Open a protocol for its value &amp; farm plan ↗</span></div>
           <form class="filters" id="filters" role="search">
             <label class="search-field"><span>Search protocols</span><input id="search" type="search" placeholder="Search by protocol name…" autocomplete="off"></label>
             <label><span>Category</span><select id="category"><option value="">All categories</option></select></label>
@@ -42,6 +45,7 @@
               <th data-key="change_7d" class="numeric"><button type="button">7d change <span class="sort-icon">↕</span></button></th>
               <th data-key="implied_value_usd" class="numeric"><button type="button">Implied value <span class="sort-icon">↕</span></button></th>
               <th data-key="multiple" class="numeric"><button type="button">Multiple <span class="sort-icon">↕</span></button></th>
+              <th class="numeric peers-heading" title="Category peers; global fallback uses all 144 peers">Peers</th>
             </tr></thead>
             <tbody id="rows"></tbody>
           </table></div>
