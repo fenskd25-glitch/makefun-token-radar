@@ -18,17 +18,17 @@
   $('snapshot-date').textContent = data.as_of;
   $('watchlist-total').textContent = data.watchlist_count;
   $('metrics').innerHTML = [
-    ['Launch candidates', data.rows.length.toLocaleString('en-US'), 'From ' + data.universe_count + ' protocols in the sealed universe'],
-    ['Implied value universe', money(data.rows.reduce((sum, r) => sum + r.implied_value_usd, 0)), 'A comparative estimate across all candidates'],
-    ['Watchlist covered', data.rows.filter(r => r.in_watchlist).length + ' / ' + data.watchlist_count, 'Ranked on the same terms as every candidate'],
-    ['Global median multiple', multiple(data.global_multiple), data.global_comparable_count + ' recorded-token comparables'],
+    ['Launch candidates', data.rows.length.toLocaleString('en-US'), 'Eligible snapshot protocols'],
+    ['Implied value universe', money(data.rows.reduce((sum, r) => sum + r.implied_value_usd, 0)), 'Combined implied value'],
+    ['Watchlist covered', data.rows.filter(r => r.in_watchlist).length + ' / ' + data.watchlist_count, 'Same ranking criteria'],
+    ['Global median multiple', multiple(data.global_multiple), data.global_comparable_count + ' token peers'],
     ['Snapshot protocols', data.universe_count.toLocaleString('en-US'), 'The complete sealed universe'],
     ['Categories covered', rankedCategories.size, 'Across all ranked candidates'],
     ['Comparable samples', data.global_comparable_count, 'Recorded market caps / TVL'],
     ['Ranked TVL', money(data.rows.reduce((sum, r) => sum + r.tvl_usd, 0)), 'Total locked across candidates'],
   ].map(([label, value, note]) => `<div class="metric"><div class="metric-label">${label}</div><div class="metric-value">${value}</div><small>${note}</small></div>`).join('');
 
-  const ratio = n => n !== 0 && Math.abs(n) < 0.01 ? n.toExponential(0) : n.toFixed(2);
+  const ratio = n => n < 0.005 ? '0.00' : n.toFixed(2);
   $('model-count').textContent = categoryModels.length + ' categories';
   $('category-models').innerHTML = categoryModels.map(m => `<div class="model-item${m.multiple_source === 'Global median' ? ' fallback' : ''}" title="${escape(m.category)}: ${m.comparable_count} category peers; ${m.valuation_sample_count} valuation samples">
     <span class="model-name">${escape(m.category)}</span><span class="model-count">${m.comparable_count}</span><b class="model-median">${multiple(m.multiple)}${m.multiple_source === 'Global median' ? '*' : ''}</b><span class="model-range">${ratio(m.peer_ratio_min)}–${ratio(m.peer_ratio_max)}</span>
